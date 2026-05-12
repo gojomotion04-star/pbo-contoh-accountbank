@@ -1,0 +1,119 @@
+// ==============================
+// PARENT CLASS
+// ==============================
+
+class CampusMember {
+
+  constructor(name, major) {
+    this.name = name;
+    this.major = major;
+  }
+
+  introduce() {
+    console.log(
+      `Halo, nama saya ${this.name}`
+    );
+  }
+}
+
+// ==============================
+// REGULAR STUDENT
+// INHERITANCE
+// ==============================
+
+class RegularStudent extends CampusMember {
+
+  constructor(name, major) {
+    super(name, major);
+
+    this.assignmentPoint = 0;
+  }
+
+  submitAssignment(title) {
+
+    this.assignmentPoint += 10;
+
+    console.log(
+      `${this.name} mengumpulkan tugas "${title}"`
+    );
+  }
+
+  checkPoint() {
+
+    console.log(
+      `${this.name} memiliki ${this.assignmentPoint} poin tugas`
+    );
+  }
+
+  // POLYMORPHISM
+  introduce() {
+    console.log(
+      `Halo, saya ${this.name}, mahasiswa jurusan ${this.major}`
+    );
+  }
+}
+
+// ==============================
+// ACTIVE STUDENT
+// INHERITANCE
+// ==============================
+
+class ActiveStudent extends CampusMember {
+
+  constructor(name, major) {
+    super(name, major);
+
+    this.organizationPoint = 0;
+  }
+
+  joinOrganization(org) {
+
+    this.organizationPoint += 20;
+
+    console.log(
+      `${this.name} mengikuti organisasi ${org}`
+    );
+  }
+
+  checkOrganizationPoint() {
+
+    console.log(
+      `${this.name} memiliki ${this.organizationPoint} poin organisasi`
+    );
+  }
+
+  // POLYMORPHISM
+  introduce() {
+    console.log(
+      `Halo, saya ${this.name}, mahasiswa aktif jurusan ${this.major}`
+    );
+  }
+}
+
+// ==============================
+// OBJECT
+// ==============================
+
+const mahasiswa1 = new RegularStudent(
+  "kaka",
+  "Teknik Informatika"
+);
+
+const mahasiswa2 = new ActiveStudent(
+  "kiki",
+  "Teknik Informatika"
+);
+
+// ==============================
+// OUTPUT
+// ==============================
+
+mahasiswa1.introduce();
+mahasiswa1.submitAssignment("OOP JavaScript");
+mahasiswa1.checkPoint();
+
+console.log("====================");
+
+mahasiswa2.introduce();
+mahasiswa2.joinOrganization("HIMTI");
+mahasiswa2.checkOrganizationPoint();
